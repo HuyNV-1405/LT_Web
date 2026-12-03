@@ -31,12 +31,12 @@ const AdminUsersPage = () => {
   };
 
   return (
-    <div className="space-y-6">
-      <h1 className="text-2xl font-bold text-slate-800">Quản lý Người dùng</h1>
+    <div className="space-y-5">
+      <h1 className="text-xl font-extrabold uppercase text-[#8f191a]">Quản lý Người dùng</h1>
 
-      <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+      <div className="overflow-x-auto rounded-md border border-slate-200 bg-white">
         <table className="w-full text-left text-sm">
-          <thead className="border-b border-slate-200 bg-slate-50 text-slate-600">
+          <thead className="border-b border-slate-200 bg-slate-50 text-xs uppercase text-slate-600">
             <tr>
               <th className="px-4 py-3">Họ tên</th>
               <th className="px-4 py-3">Email</th>
@@ -47,14 +47,14 @@ const AdminUsersPage = () => {
           </thead>
           <tbody className="divide-y divide-slate-100">
             {users.map((u) => (
-              <tr key={u._id}>
-                <td className="px-4 py-3 font-medium text-slate-800">{u.name}</td>
+              <tr key={u._id} className="hover:bg-slate-50/60">
+                <td className="px-4 py-3 font-semibold text-[#222]">{u.name}</td>
                 <td className="px-4 py-3 text-slate-600">{u.email}</td>
                 <td className="px-4 py-3">
                   <select
                     value={u.role}
                     onChange={(e) => handleRoleChange(u._id, e.target.value)}
-                    className="rounded-lg border border-slate-300 px-2.5 py-1 text-xs"
+                    className="rounded border border-slate-300 px-2.5 py-1 text-xs focus:border-[#8f191a] focus:outline-none"
                   >
                     <option value="user">Khách hàng (user)</option>
                     <option value="admin">Quản trị (admin)</option>
@@ -72,7 +72,7 @@ const AdminUsersPage = () => {
                 <td className="px-4 py-3 text-right">
                   <button
                     onClick={() => handleToggleLock(u._id)}
-                    className="text-xs font-medium text-indigo-600 hover:underline"
+                    className="text-xs font-semibold text-[#8f191a] hover:underline"
                   >
                     {u.isLocked ? 'Mở khóa' : 'Khóa tài khoản'}
                   </button>

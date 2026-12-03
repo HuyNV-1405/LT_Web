@@ -3,18 +3,21 @@ import { LayoutDashboard, FolderTree, BookMarked, Package, Users, ArrowLeft } fr
 
 const navItems = [
   { to: '/admin', label: 'Thống kê', icon: LayoutDashboard, end: true },
-  { to: '/admin/categories', label: 'Danh mục', icon: FolderTree },
+  { to: '/admin/categories', label: 'Quản lý Danh mục', icon: FolderTree },
   { to: '/admin/books', label: 'Quản lý Sách', icon: BookMarked },
-  { to: '/admin/orders', label: 'Đơn hàng', icon: Package },
-  { to: '/admin/users', label: 'Người dùng', icon: Users },
+  { to: '/admin/orders', label: 'Quản lý Đơn hàng', icon: Package },
+  { to: '/admin/users', label: 'Quản lý Người dùng', icon: Users },
 ];
 
 const AdminLayout = () => {
   return (
-    <div className="flex min-h-screen flex-col bg-slate-100 md:flex-row">
+    <div className="flex min-h-screen flex-col bg-[#f5f5f5] md:flex-row">
       <aside className="w-full border-b border-slate-200 bg-white md:w-64 md:border-r md:border-b-0">
-        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
-          <span className="text-lg font-bold text-indigo-600">BookStore Admin</span>
+        <div className="flex items-center gap-2 bg-[#8f191a] px-5 py-4 text-white">
+          <span className="inline-flex h-8 w-8 items-center justify-center rounded-sm border border-[#facc15] text-sm font-black text-[#facc15]">
+            PB
+          </span>
+          <span className="text-base font-bold tracking-wide">PTIT BOOKS ADMIN</span>
         </div>
         <nav className="flex gap-1 overflow-x-auto p-3 md:flex-col">
           {navItems.map(({ to, label, icon: Icon, end }) => (
@@ -23,8 +26,8 @@ const AdminLayout = () => {
               to={to}
               end={end}
               className={({ isActive }) =>
-                `flex shrink-0 items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition ${
-                  isActive ? 'bg-indigo-600 text-white' : 'text-slate-700 hover:bg-slate-100'
+                `flex shrink-0 items-center gap-2.5 rounded px-3 py-2.5 text-sm font-medium transition ${
+                  isActive ? 'bg-[#8f191a] text-white' : 'text-[#333] hover:bg-red-50 hover:text-[#8f191a]'
                 }`
               }
             >
@@ -34,7 +37,7 @@ const AdminLayout = () => {
           ))}
           <Link
             to="/"
-            className="mt-auto flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 md:mt-6"
+            className="mt-auto flex shrink-0 items-center gap-2 rounded px-3 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-100 md:mt-6"
           >
             <ArrowLeft className="h-4 w-4" />
             Về cửa hàng

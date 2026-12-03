@@ -4,9 +4,9 @@ import Footer from '../common/Footer';
 
 const MainLayout = () => {
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col bg-[#f5f5f5]">
       <Navbar />
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6">
+      <main className="mx-auto w-full max-w-[1260px] flex-1 px-4 py-4">
         <Outlet />
       </main>
       <Footer />

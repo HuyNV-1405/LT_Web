@@ -1,4 +1,4 @@
-# Cửa Hàng Sách Trực Tuyến (BookStore)
+# PTIT Books — Cửa Hàng Sách Trực Tuyến
 
 Bài tập lớn cuối kỳ môn Lập trình Web — Ứng dụng web fullstack xây dựng với **React (Vite)**, **Express**, **MongoDB (Mongoose)**.
 
@@ -39,7 +39,10 @@ npm run dev
 Truy cập ứng dụng tại: `http://localhost:5173`
 
 ## 4. Phân công nhóm (2 thành viên — chia theo chức năng dọc FE → API → DB)
-| Thành viên | Phụ trách | Chức năng CRUD chính |
-| :--- | :--- | :--- |
-| **Thành viên 1 (Trưởng nhóm)** | Xác thực (`AuthContext`, `RouteBaoVe`, JWT, bcrypt), Trang chủ, Danh sách & Chi tiết sách, Admin Danh mục & Sách, Deploy | CRUD Sách & Danh mục |
-| **Thành viên 2** | Giỏ hàng (`Redux Toolkit`), Đặt hàng (trừ tồn kho), Lịch sử & Hủy đơn (hoàn tồn kho), Admin Đơn hàng, Quản lý Người dùng, Dashboard thống kê | CRUD/Xử lý Đơn hàng & Quản lý Người dùng |
+| Thành viên | Chức năng phụ trách |
+| :--- | :--- |
+| **Nguyễn Văn Huy** (Thành viên 1 - Trưởng nhóm) | • Đăng ký & Đăng nhập<br>• Quản lý phiên & Phân quyền<br>• Danh mục & Tìm kiếm / Lọc sách<br>• Xem chi tiết sách<br>• Quản lý Danh mục sách (CRUD)<br>• Quản lý Sách (CRUD)<br>• Quản lý Người dùng |
+| **Phạm Xuân Kỳ** (Thành viên 2) | • Quản lý giỏ hàng (Redux Toolkit)<br>• Đặt hàng (Checkout)<br>• Quản lý đơn hàng cá nhân<br>• Thống kê tổng quan (Dashboard)<br>• Quản lý Đơn hàng |
+
+## 5. Hướng dẫn làm việc nhóm & Quy chuẩn code
+Xem chi tiết quy chuẩn màu sắc, cách gọi API, phạm vi file từng thành viên và quy trình Git tại file [CONTRIBUTING.md](./CONTRIBUTING.md).

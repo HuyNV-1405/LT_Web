@@ -4,7 +4,9 @@ import api from '../../services/api';
 const EMPTY_FORM = {
   title: '',
   author: '',
+  publisher: 'NXB Dân Trí',
   price: '',
+  originalPrice: '',
   stock: '',
   category: '',
   image: '',
@@ -32,7 +34,12 @@ const AdminBooksPage = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const payload = { ...form, price: Number(form.price), stock: Number(form.stock) };
+    const payload = {
+      ...form,
+      price: Number(form.price),
+      originalPrice: form.originalPrice ? Number(form.originalPrice) : 0,
+      stock: Number(form.stock),
+    };
     try {
       if (editingId) {
         await api.put(`/books/${editingId}`, payload);
@@ -52,7 +59,9 @@ const AdminBooksPage = () => {
     setForm({
       title: book.title,
       author: book.author,
+      publisher: book.publisher || 'NXB Dân Trí',
       price: book.price,
+      originalPrice: book.originalPrice || '',
       stock: book.stock,
       category: book.category?._id || '',
       image: book.image || '',
@@ -71,17 +80,20 @@ const AdminBooksPage = () => {
   };
 
   return (
-    <div className="space-y-6">
-      <h1 className="text-2xl font-bold text-slate-800">Quản lý Sách</h1>
+    <div className="space-y-5">
+      <h1 className="text-xl font-extrabold uppercase text-[#8f191a]">Quản lý Sách</h1>
 
-      <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-3 rounded-xl border border-slate-200 bg-white p-4 sm:grid-cols-2 lg:grid-cols-3">
+      <form
+        onSubmit={handleSubmit}
+        className="grid grid-cols-1 gap-3 rounded-md border border-slate-200 bg-white p-4 sm:grid-cols-2 lg:grid-cols-4"
+      >
         <input
           type="text"
           required
           value={form.title}
           onChange={(e) => setForm({ ...form, title: e.target.value })}
           placeholder="Tên sách"
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+          className="rounded border border-slate-300 px-3 py-2 text-sm focus:border-[#8f191a] focus:outline-none"
         />
         <input
           type="text"
@@ -89,13 +101,20 @@ const AdminBooksPage = () => {
           value={form.author}
           onChange={(e) => setForm({ ...form, author: e.target.value })}
           placeholder="Tác giả"
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+          className="rounded border border-slate-300 px-3 py-2 text-sm focus:border-[#8f191a] focus:outline-none"
+        />
+        <input
+          type="text"
+          value={form.publisher}
+          onChange={(e) => setForm({ ...form, publisher: e.target.value })}
+          placeholder="Nhà xuất bản"
+          className="rounded border border-slate-300 px-3 py-2 text-sm focus:border-[#8f191a] focus:outline-none"
         />
         <select
           required
           value={form.category}
           onChange={(e) => setForm({ ...form, category: e.target.value })}
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+          className="rounded border border-slate-300 px-3 py-2 text-sm focus:border-[#8f191a] focus:outline-none"
         >
           <option value="">-- Chọn danh mục --</option>
           {categories.map((c) => (
@@ -111,7 +130,15 @@ const AdminBooksPage = () => {
           value={form.price}
           onChange={(e) => setForm({ ...form, price: e.target.value })}
           placeholder="Giá bán (đ)"
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+          className="rounded border border-slate-300 px-3 py-2 text-sm focus:border-[#8f191a] focus:outline-none"
+        />
+        <input
+          type="number"
+          min={0}
+          value={form.originalPrice}
+          onChange={(e) => setForm({ ...form, originalPrice: e.target.value })}
+          placeholder="Giá bìa gốc (đ, tùy chọn)"
+          className="rounded border border-slate-300 px-3 py-2 text-sm focus:border-[#8f191a] focus:outline-none"
         />
         <input
           type="number"
@@ -120,24 +147,24 @@ const AdminBooksPage = () => {
           value={form.stock}
           onChange={(e) => setForm({ ...form, stock: e.target.value })}
           placeholder="Số lượng tồn kho"
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+          className="rounded border border-slate-300 px-3 py-2 text-sm focus:border-[#8f191a] focus:outline-none"
         />
         <input
           type="url"
           value={form.image}
           onChange={(e) => setForm({ ...form, image: e.target.value })}
           placeholder="URL ảnh bìa (tùy chọn)"
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+          className="rounded border border-slate-300 px-3 py-2 text-sm focus:border-[#8f191a] focus:outline-none"
         />
         <textarea
           rows={2}
           value={form.description}
           onChange={(e) => setForm({ ...form, description: e.target.value })}
           placeholder="Mô tả nội dung sách"
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm sm:col-span-2 lg:col-span-3"
+          className="rounded border border-slate-300 px-3 py-2 text-sm focus:border-[#8f191a] focus:outline-none sm:col-span-2 lg:col-span-4"
         />
-        <div className="flex gap-2 sm:col-span-2 lg:col-span-3">
-          <button className="rounded-lg bg-indigo-600 px-5 py-2 text-sm font-semibold text-white hover:bg-indigo-700">
+        <div className="flex gap-2 sm:col-span-2 lg:col-span-4">
+          <button className="rounded bg-[#8f191a] px-5 py-2 text-xs font-bold uppercase text-white hover:bg-[#741314]">
             {editingId ? 'Cập nhật sách' : 'Thêm sách mới'}
           </button>
           {editingId && (
@@ -147,7 +174,7 @@ const AdminBooksPage = () => {
                 setEditingId(null);
                 setForm(EMPTY_FORM);
               }}
-              className="rounded-lg border border-slate-300 px-4 py-2 text-sm"
+              className="rounded border border-slate-300 px-4 py-2 text-xs font-medium"
             >
               Hủy
             </button>
@@ -155,38 +182,61 @@ const AdminBooksPage = () => {
         </div>
       </form>
 
-      <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+      <div className="overflow-x-auto rounded-md border border-slate-200 bg-white">
         <table className="w-full text-left text-sm">
-          <thead className="border-b border-slate-200 bg-slate-50 text-slate-600">
+          <thead className="border-b border-slate-200 bg-slate-50 text-xs uppercase text-slate-600">
             <tr>
-              <th className="px-4 py-3">Tên sách</th>
-              <th className="px-4 py-3">Tác giả</th>
+              <th className="px-4 py-3">Sách</th>
               <th className="px-4 py-3">Danh mục</th>
-              <th className="px-4 py-3">Giá</th>
+              <th className="px-4 py-3">Giá bán / Bìa</th>
               <th className="px-4 py-3">Tồn kho</th>
               <th className="px-4 py-3 text-right">Thao tác</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
             {books.map((book) => (
-              <tr key={book._id}>
-                <td className="px-4 py-3 font-medium text-slate-800">{book.title}</td>
-                <td className="px-4 py-3 text-slate-600">{book.author}</td>
-                <td className="px-4 py-3 text-slate-600">{book.category?.name}</td>
-                <td className="px-4 py-3 font-medium text-rose-600">
-                  {book.price.toLocaleString('vi-VN')} đ
+              <tr key={book._id} className="hover:bg-slate-50/60">
+                <td className="px-4 py-3">
+                  <div className="flex items-center gap-3">
+                    <img
+                      src={book.image || 'https://placehold.co/48x48/f8fafc/8f191a?text=PB'}
+                      alt={book.title}
+                      className="h-12 w-10 rounded border border-slate-200 object-cover"
+                    />
+                    <div>
+                      <p className="font-semibold text-[#222]">{book.title}</p>
+                      <p className="text-xs text-slate-500">{book.author}</p>
+                    </div>
+                  </div>
                 </td>
-                <td className="px-4 py-3">{book.stock}</td>
+                <td className="px-4 py-3 text-slate-600">{book.category?.name}</td>
+                <td className="px-4 py-3">
+                  <p className="font-bold text-[#d70018]">{book.price.toLocaleString('vi-VN')}đ</p>
+                  {book.originalPrice > book.price && (
+                    <p className="text-xs text-slate-400 line-through">
+                      {book.originalPrice.toLocaleString('vi-VN')}đ
+                    </p>
+                  )}
+                </td>
+                <td className="px-4 py-3">
+                  <span
+                    className={`rounded px-2 py-0.5 text-xs font-semibold ${
+                      book.stock > 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'
+                    }`}
+                  >
+                    {book.stock}
+                  </span>
+                </td>
                 <td className="px-4 py-3 text-right">
                   <button
                     onClick={() => handleEdit(book)}
-                    className="mr-3 text-indigo-600 hover:underline"
+                    className="mr-3 text-xs font-semibold text-[#8f191a] hover:underline"
                   >
                     Sửa
                   </button>
                   <button
                     onClick={() => handleDelete(book._id)}
-                    className="text-rose-600 hover:underline"
+                    className="text-xs font-semibold text-[#d70018] hover:underline"
                   >
                     Xóa
                   </button>

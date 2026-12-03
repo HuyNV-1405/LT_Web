@@ -28,47 +28,47 @@ const LoginPage = () => {
   };
 
   return (
-    <div className="mx-auto mt-10 max-w-md rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-      <h1 className="text-2xl font-bold text-slate-800">Đăng nhập</h1>
-      <p className="mt-1 text-sm text-slate-500">Chào mừng bạn quay lại Cửa hàng sách trực tuyến.</p>
+    <div className="mx-auto my-8 max-w-md rounded-md border border-slate-200 bg-white p-6 shadow-sm">
+      <h1 className="text-center text-xl font-bold uppercase text-[#8f191a]">Đăng nhập tài khoản</h1>
+      <p className="mt-1 text-center text-xs text-slate-500">Nhập email và mật khẩu của bạn:</p>
 
-      {error && <div className="mt-4 rounded-lg bg-rose-50 p-3 text-sm text-rose-600">{error}</div>}
+      {error && <div className="mt-4 rounded bg-rose-50 p-3 text-xs text-rose-600">{error}</div>}
 
       <form onSubmit={handleSubmit} className="mt-5 space-y-4">
         <div>
-          <label className="mb-1 block text-sm font-medium">Email</label>
+          <label className="mb-1 block text-xs font-semibold text-slate-700">Email</label>
           <input
             type="email"
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
-            placeholder="you@example.com"
+            className="w-full rounded border border-slate-300 px-3 py-2 text-sm focus:border-[#8f191a] focus:outline-none"
+            placeholder="Email"
           />
         </div>
         <div>
-          <label className="mb-1 block text-sm font-medium">Mật khẩu</label>
+          <label className="mb-1 block text-xs font-semibold text-slate-700">Mật khẩu</label>
           <input
             type="password"
             required
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
-            placeholder="••••••"
+            className="w-full rounded border border-slate-300 px-3 py-2 text-sm focus:border-[#8f191a] focus:outline-none"
+            placeholder="Mật khẩu"
           />
         </div>
         <button
           disabled={submitting}
-          className="w-full rounded-lg bg-indigo-600 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60"
+          className="w-full rounded bg-[#8f191a] py-2.5 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-[#741314] disabled:opacity-60"
         >
           {submitting ? 'Đang xử lý...' : 'Đăng nhập'}
         </button>
       </form>
 
-      <p className="mt-4 text-center text-sm text-slate-600">
-        Chưa có tài khoản?{' '}
-        <Link to="/register" className="font-medium text-indigo-600 hover:underline">
-          Đăng ký ngay
+      <p className="mt-5 text-center text-xs text-slate-600">
+        Khách hàng mới?{' '}
+        <Link to="/register" className="font-semibold text-[#8f191a] hover:underline">
+          Tạo tài khoản
         </Link>
       </p>
     </div>

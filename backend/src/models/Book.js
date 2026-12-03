@@ -12,10 +12,20 @@ const bookSchema = new mongoose.Schema(
       required: [true, 'Vui lòng nhập tên tác giả'],
       trim: true,
     },
+    publisher: {
+      type: String,
+      default: 'NXB Dân Trí',
+      trim: true,
+    },
     price: {
       type: Number,
       required: [true, 'Vui lòng nhập giá bán'],
       min: [0, 'Giá bán không được âm'],
+    },
+    originalPrice: {
+      type: Number,
+      min: [0, 'Giá bìa không được âm'],
+      default: 0,
     },
     stock: {
       type: Number,
@@ -25,7 +35,7 @@ const bookSchema = new mongoose.Schema(
     },
     image: {
       type: String,
-      default: 'https://placehold.co/300x420?text=Book+Cover',
+      default: 'https://placehold.co/320x320/f8fafc/8f191a?text=PTIT+Books',
       trim: true,
     },
     description: {

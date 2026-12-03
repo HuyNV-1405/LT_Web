@@ -49,27 +49,30 @@ const AdminCategoriesPage = () => {
   };
 
   return (
-    <div className="space-y-6">
-      <h1 className="text-2xl font-bold text-slate-800">Quản lý Danh mục sách</h1>
+    <div className="space-y-5">
+      <h1 className="text-xl font-extrabold uppercase text-[#8f191a]">Quản lý Danh mục sách</h1>
 
-      <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-3 rounded-xl border border-slate-200 bg-white p-4 sm:grid-cols-3">
+      <form
+        onSubmit={handleSubmit}
+        className="grid grid-cols-1 gap-3 rounded-md border border-slate-200 bg-white p-4 sm:grid-cols-3"
+      >
         <input
           type="text"
           required
           value={name}
           onChange={(e) => setName(e.target.value)}
-          placeholder="Tên danh mục"
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+          placeholder="Tên danh mục (VD: Sách Văn Học)"
+          className="rounded border border-slate-300 px-3 py-2 text-sm focus:border-[#8f191a] focus:outline-none"
         />
         <input
           type="text"
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           placeholder="Mô tả ngắn"
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+          className="rounded border border-slate-300 px-3 py-2 text-sm focus:border-[#8f191a] focus:outline-none"
         />
         <div className="flex gap-2">
-          <button className="flex-1 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700">
+          <button className="flex-1 rounded bg-[#8f191a] px-4 py-2 text-xs font-bold uppercase text-white hover:bg-[#741314]">
             {editingId ? 'Cập nhật' : 'Thêm danh mục'}
           </button>
           {editingId && (
@@ -80,7 +83,7 @@ const AdminCategoriesPage = () => {
                 setName('');
                 setDescription('');
               }}
-              className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="rounded border border-slate-300 px-3 py-2 text-xs font-medium"
             >
               Hủy
             </button>
@@ -88,9 +91,9 @@ const AdminCategoriesPage = () => {
         </div>
       </form>
 
-      <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+      <div className="overflow-x-auto rounded-md border border-slate-200 bg-white">
         <table className="w-full text-left text-sm">
-          <thead className="border-b border-slate-200 bg-slate-50 text-slate-600">
+          <thead className="border-b border-slate-200 bg-slate-50 text-xs uppercase text-slate-600">
             <tr>
               <th className="px-4 py-3">Tên danh mục</th>
               <th className="px-4 py-3">Mô tả</th>
@@ -99,19 +102,19 @@ const AdminCategoriesPage = () => {
           </thead>
           <tbody className="divide-y divide-slate-100">
             {categories.map((cat) => (
-              <tr key={cat._id}>
-                <td className="px-4 py-3 font-medium text-slate-800">{cat.name}</td>
+              <tr key={cat._id} className="hover:bg-slate-50/60">
+                <td className="px-4 py-3 font-semibold text-[#222]">{cat.name}</td>
                 <td className="px-4 py-3 text-slate-600">{cat.description}</td>
                 <td className="px-4 py-3 text-right">
                   <button
                     onClick={() => handleEdit(cat)}
-                    className="mr-3 text-indigo-600 hover:underline"
+                    className="mr-3 text-xs font-semibold text-[#8f191a] hover:underline"
                   >
                     Sửa
                   </button>
                   <button
                     onClick={() => handleDelete(cat._id)}
-                    className="text-rose-600 hover:underline"
+                    className="text-xs font-semibold text-[#d70018] hover:underline"
                   >
                     Xóa
                   </button>
