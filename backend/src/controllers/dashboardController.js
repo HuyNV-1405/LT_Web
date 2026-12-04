@@ -21,15 +21,19 @@ export const getDashboardStats = async (req, res, next) => {
       completed: 0,
       cancelled: 0,
     };
-    for (const item of statusAgg) {
-      ordersByStatus[item._id] = item.count;
+    if (Array.isArray(statusAgg)) {
+      for (const item of statusAgg) {
+        if (item && Object.prototype.hasOwnProperty.call(ordersByStatus, item._id)) {
+          ordersByStatus[item._id] = Number(item.count) || 0;
+        }
+      }
     }
 
     res.status(200).json({
-      totalRevenue: revenueAgg[0]?.totalRevenue || 0,
-      totalBooks,
-      totalStock: stockAgg[0]?.totalStock || 0,
-      totalUsers,
+      totalRevenue: Number(revenueAgg?.[0]?.totalRevenue) || 0,
+      totalBooks: Number(totalBooks) || 0,
+      totalStock: Number(stockAgg?.[0]?.totalStock) || 0,
+      totalUsers: Number(totalUsers) || 0,
       ordersByStatus,
     });
   } catch (error) {
