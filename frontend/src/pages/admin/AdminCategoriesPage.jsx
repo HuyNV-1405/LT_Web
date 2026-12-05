@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { ArrowDown, ArrowUp } from 'lucide-react';
 import api from '../../services/api';
 
 const AdminCategoriesPage = () => {
@@ -6,6 +7,7 @@ const AdminCategoriesPage = () => {
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
   const [editingId, setEditingId] = useState(null);
+  const [reordering, setReordering] = useState(false);
 
   const fetchCategories = () => {
     api.get('/categories').then((res) => setCategories(res.data || [])).catch(console.error);
@@ -29,6 +31,31 @@ const AdminCategoriesPage = () => {
       fetchCategories();
     } catch (err) {
       alert(err.response?.data?.message || 'Thao tác thất bại');
+    }
+  };
+
+  const handleMove = async (index, direction) => {
+    const target = index + direction;
+    if (reordering || target < 0 || target >= categories.length) return;
+
+    const previous = categories;
+    const next = [...categories];
+    [next[index], next[target]] = [next[target], next[index]];
+    setCategories(next);
+    setReordering(true);
+
+    try {
+      const { data } = await api.patch('/categories/reorder', {
+        orderedIds: next.map((c) => c._id),
+      });
+      if (Array.isArray(data)) {
+        setCategories(data);
+      }
+    } catch (err) {
+      setCategories(previous);
+      alert(err.response?.data?.message || 'Không thể cập nhật thứ tự danh mục');
+    } finally {
+      setReordering(false);
     }
   };
 
@@ -95,14 +122,37 @@ const AdminCategoriesPage = () => {
         <table className="w-full text-left text-sm">
           <thead className="border-b border-slate-200 bg-slate-50 text-xs uppercase text-slate-600">
             <tr>
+              <th className="w-16 px-4 py-3">Thứ tự</th>
               <th className="px-4 py-3">Tên danh mục</th>
               <th className="px-4 py-3">Mô tả</th>
               <th className="px-4 py-3 text-right">Thao tác</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
-            {categories.map((cat) => (
+            {categories.map((cat, idx) => (
               <tr key={cat._id} className="hover:bg-slate-50/60">
+                <td className="px-4 py-3">
+                  <div className="inline-flex items-center gap-1">
+                    <button
+                      type="button"
+                      disabled={idx === 0 || reordering}
+                      onClick={() => handleMove(idx, -1)}
+                      className="rounded border border-slate-300 bg-white p-1 text-slate-600 transition hover:border-[#8f191a] hover:text-[#8f191a] disabled:cursor-not-allowed disabled:opacity-35"
+                      title="Đưa lên"
+                    >
+                      <ArrowUp className="h-3.5 w-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      disabled={idx === categories.length - 1 || reordering}
+                      onClick={() => handleMove(idx, 1)}
+                      className="rounded border border-slate-300 bg-white p-1 text-slate-600 transition hover:border-[#8f191a] hover:text-[#8f191a] disabled:cursor-not-allowed disabled:opacity-35"
+                      title="Đưa xuống"
+                    >
+                      <ArrowDown className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                </td>
                 <td className="px-4 py-3 font-semibold text-[#222]">{cat.name}</td>
                 <td className="px-4 py-3 text-slate-600">{cat.description}</td>
                 <td className="px-4 py-3 text-right">

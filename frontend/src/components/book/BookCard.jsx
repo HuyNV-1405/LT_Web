@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import { ShoppingBag } from 'lucide-react';
 import { addToCart } from '../../store/cartSlice';
+import { triggerFlyToCart } from '../../utils/flyToCart';
 
 const BookCard = ({ book }) => {
   const dispatch = useDispatch();
@@ -72,7 +73,10 @@ const BookCard = ({ book }) => {
         {/* Nút THÊM VÀO GIỎ giống hệt AZ Vietnam (icon tròn đỏ + chữ in hoa đậm) */}
         <button
           disabled={isOutOfStock}
-          onClick={() => dispatch(addToCart({ book, quantity: 1 }))}
+          onClick={(e) => {
+            triggerFlyToCart(e.currentTarget);
+            dispatch(addToCart({ book, quantity: 1 }));
+          }}
           className={`mt-3 flex w-full items-center gap-2 rounded-full py-1 pl-1 pr-3 text-left transition ${
             isOutOfStock
               ? 'cursor-not-allowed bg-slate-100 text-slate-400'

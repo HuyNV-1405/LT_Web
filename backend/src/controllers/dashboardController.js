@@ -144,7 +144,7 @@ export const getDashboardStats = async (req, res, next) => {
         User.countDocuments({ role: 'user' }),
         Book.aggregate([{ $group: { _id: null, totalStock: { $sum: '$stock' } } }]),
         Order.aggregate([
-          { $match: { ...periodMatch, status: 'completed' } },
+          { $match: { ...periodMatch, status: { $in: ['confirmed', 'shipping', 'completed'] } } },
           { $group: { _id: null, totalRevenue: { $sum: '$totalPrice' } } },
         ]),
         Order.aggregate([
@@ -187,9 +187,11 @@ export const getDashboardStats = async (req, res, next) => {
         bucket.ordersByStatus[order.status] += 1;
         bucket.revenueByStatus[order.status] += amount;
       }
+      if (['confirmed', 'shipping', 'completed'].includes(order.status)) {
+        bucket.revenue += amount;
+      }
       if (order.status === 'completed') {
         bucket.completedOrders += 1;
-        bucket.revenue += amount;
       }
     }
 

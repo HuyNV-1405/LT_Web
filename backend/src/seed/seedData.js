@@ -40,7 +40,7 @@ const seed = async () => {
         originalPrice: 209000,
         stock: 25,
         category: categories[4]._id,
-        image: 'https://placehold.co/360x360/0f2942/e0f2fe?text=Vi+Vua+Hiem+Ac',
+        image: '/images/books/vi-vua-hiem-ac.jpg',
         description: 'Tác phẩm kỳ ảo bán chạy toàn cầu với những âm mưu hoàng tộc đầy kịch tính.',
       },
       {
@@ -51,7 +51,7 @@ const seed = async () => {
         originalPrice: 269000,
         stock: 18,
         category: categories[4]._id,
-        image: 'https://placehold.co/360x360/3b2314/fef3c7?text=Hen+Gap+Lai+Tap+7',
+        image: '/images/books/hen-gap-lai-quoc-vuong.jpg',
         description: 'Tiếp nối hành trình cảm xúc đầy bất ngờ trong tập 7 phiên bản bìa đặc biệt.',
       },
       {
@@ -84,7 +84,7 @@ const seed = async () => {
         originalPrice: 120000,
         stock: 22,
         category: categories[6]._id,
-        image: 'https://placehold.co/360x360/ecfccb/365314?text=Trai+Tim+Mai+Hien',
+        image: '/images/books/trai-tim-mai-hien.jpg',
         description: 'Những trang viết chữa lành dành cho trái tim mệt mỏi giữa nhịp sống hối hả.',
       },
       {
@@ -95,7 +95,7 @@ const seed = async () => {
         originalPrice: 146000,
         stock: 16,
         category: categories[1]._id,
-        image: 'https://placehold.co/360x360/7f1d1d/fee2e2?text=Ban+Chat+Tinh+Yeu',
+        image: '/images/books/ban-chat-tinh-yeu.jpg',
         description: 'Phân tích tâm lý học sâu sắc về ba yếu tố cấu thành tình yêu bền vững.',
       },
       {
@@ -106,7 +106,7 @@ const seed = async () => {
         originalPrice: 155000,
         stock: 14,
         category: categories[1]._id,
-        image: 'https://placehold.co/360x360/fef08a/854d0e?text=Dan+Ba+Hu+Ao',
+        image: '/images/books/dan-ba-hu-ao.jpg',
         description: 'Tiểu thuyết trinh thám tâm lý lôi cuốn với cú twist khó đoán đến trang cuối.',
       },
       {
@@ -128,7 +128,7 @@ const seed = async () => {
         originalPrice: 109000,
         stock: 28,
         category: categories[2]._id,
-        image: 'https://placehold.co/360x360/9a3412/ffedd5?text=Nha+Gia+Kim',
+        image: '/images/books/nha-gia-kim.jpg',
         description: 'Hành trình theo đuổi vận mệnh và lắng nghe trái tim của chàng chăn cừu Santiago.',
       },
       {
@@ -139,7 +139,7 @@ const seed = async () => {
         originalPrice: 449000,
         stock: 0,
         category: categories[4]._id,
-        image: 'https://placehold.co/360x360/7c2d12/fed7aa?text=Omniscient+Reader',
+        image: '/images/books/omniscient-reader.jpg',
         description: 'Phiên bản combo giới hạn được săn đón nhất năm (hiện đang tạm hết hàng).',
       },
       {
@@ -150,7 +150,7 @@ const seed = async () => {
         originalPrice: 145000,
         stock: 50,
         category: categories[3]._id,
-        image: 'https://placehold.co/360x360/fef3c7/92400e?text=Xuong+Thu+Cong',
+        image: '/images/books/xuong-thu-cong.jpg',
         description: 'Hoạt động phát triển tư duy và khéo léo cho bé mọi dịp đặc biệt.',
       },
       {

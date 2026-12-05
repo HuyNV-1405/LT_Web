@@ -62,28 +62,73 @@ const sanitizeBannerItem = (item = {}, fallbackLink = '/books') => ({
   link: typeof item.link === 'string' && item.link.trim() ? item.link.trim() : fallbackLink,
 });
 
-const ensureDefaultFeaturedBooks = async (config) => {
+const ensureDefaultBannersAndBooks = async (config) => {
+  let changed = false;
+
+  // Chuyển mọi đường dẫn .webp cũ không còn tồn tại hoặc trống sang bộ ảnh AI mới (.jpg)
+  if (Array.isArray(config.mainBanners)) {
+    const cleaned = config.mainBanners.filter((b) => b?.imageUrl !== '/images/banners/main-2.webp');
+    if (cleaned.length !== config.mainBanners.length) {
+      config.mainBanners = cleaned;
+      changed = true;
+    }
+    if (config.mainBanners.length === 0) {
+      config.mainBanners = [{ imageUrl: '/images/banners/main-1.jpg', link: '/books' }];
+      changed = true;
+    } else if (
+      !config.mainBanners[0].imageUrl ||
+      config.mainBanners[0].imageUrl === '/images/banners/main-1.webp'
+    ) {
+      config.mainBanners[0].imageUrl = '/images/banners/main-1.jpg';
+      changed = true;
+    }
+  }
+
+  if (
+    config.sideBannerTop &&
+    (!config.sideBannerTop.imageUrl ||
+      config.sideBannerTop.imageUrl === '/images/banners/side-top.webp')
+  ) {
+    config.sideBannerTop.imageUrl = '/images/banners/side-top.jpg';
+    changed = true;
+  }
+
+  if (
+    config.sideBannerBottom &&
+    (!config.sideBannerBottom.imageUrl ||
+      config.sideBannerBottom.imageUrl === '/images/banners/side-bottom.webp')
+  ) {
+    config.sideBannerBottom.imageUrl = '/images/banners/side-bottom.jpg';
+    changed = true;
+  }
+
   const needFlash = !config.flashSaleBooks || config.flashSaleBooks.length === 0;
   const needBest = !config.bestSellerBooks || config.bestSellerBooks.length === 0;
-  if (!needFlash && !needBest) return;
-
-  const latestBooks = await Book.find().sort({ createdAt: -1 }).limit(12).select('_id');
-  if (latestBooks.length === 0) return;
-
-  if (needFlash) {
-    config.flashSaleBooks = latestBooks.slice(0, 6).map((b) => b._id);
+  if (needFlash || needBest) {
+    const latestBooks = await Book.find().sort({ createdAt: -1 }).limit(12).select('_id');
+    if (latestBooks.length > 0) {
+      if (needFlash) {
+        config.flashSaleBooks = latestBooks.slice(0, 6).map((b) => b._id);
+        changed = true;
+      }
+      if (needBest) {
+        const bestSlice =
+          latestBooks.length > 6 ? latestBooks.slice(6, 12) : latestBooks.slice(0, 6);
+        config.bestSellerBooks = bestSlice.map((b) => b._id);
+        changed = true;
+      }
+    }
   }
-  if (needBest) {
-    const bestSlice = latestBooks.length > 6 ? latestBooks.slice(6, 12) : latestBooks.slice(0, 6);
-    config.bestSellerBooks = bestSlice.map((b) => b._id);
+
+  if (changed) {
+    await config.save();
   }
-  await config.save();
 };
 
 export const getHomeConfig = async (req, res, next) => {
   try {
     const config = await getOrCreateConfig();
-    await ensureDefaultFeaturedBooks(config);
+    await ensureDefaultBannersAndBooks(config);
     const populated = await populateConfig(HomeConfig.findOne({ key: 'main' }));
 
     // Lọc bỏ các sách đã bị xóa khỏi DB nếu còn sót tham chiếu null

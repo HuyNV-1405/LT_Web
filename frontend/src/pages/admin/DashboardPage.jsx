@@ -327,25 +327,25 @@ const DashboardPage = () => {
     {
       label: 'Tổng doanh thu',
       value: `${Number(stats?.totalRevenue || 0).toLocaleString('vi-VN')}đ`,
-      subtitle: 'Từ đơn hàng đã hoàn tất',
+      subtitle: 'Từ đơn đã xác nhận & đóng hàng',
       icon: CircleDollarSign,
-      iconWrap: 'bg-rose-50 text-[#d70018]',
-      valueCls: 'text-[#d70018]',
+      iconWrap: 'text-[#222222]',
+      valueCls: 'text-[#222222]',
     },
     {
       label: 'Tổng đầu sách',
       value: Number(stats?.totalBooks || 0).toLocaleString('vi-VN'),
       subtitle: 'Đầu sách đang quản lý',
       icon: BookOpen,
-      iconWrap: 'bg-red-50 text-[#8f191a]',
-      valueCls: 'text-[#8f191a]',
+      iconWrap: 'text-[#222222]',
+      valueCls: 'text-[#222222]',
     },
     {
       label: 'Tổng hàng tồn kho',
       value: Number(stats?.totalStock || 0).toLocaleString('vi-VN'),
       subtitle: 'Cuốn sách còn trong kho',
       icon: Boxes,
-      iconWrap: 'bg-amber-50 text-amber-700',
+      iconWrap: 'text-[#222222]',
       valueCls: 'text-[#222222]',
     },
     {
@@ -353,7 +353,7 @@ const DashboardPage = () => {
       value: Number(stats?.totalUsers || 0).toLocaleString('vi-VN'),
       subtitle: 'Tài khoản khách hàng',
       icon: Users,
-      iconWrap: 'bg-blue-50 text-blue-700',
+      iconWrap: 'text-[#222222]',
       valueCls: 'text-[#222222]',
     },
   ];
@@ -620,7 +620,7 @@ const DashboardPage = () => {
               isInteger={false}
               formatYAxis={(val) => formatCompactMoney(val)}
               formatValue={(val) => `${Number(val || 0).toLocaleString('vi-VN')}đ`}
-              totalSummaryLabel="Doanh thu hoàn tất giai đoạn"
+              totalSummaryLabel="Tổng doanh thu giai đoạn"
               totalSummary={`${chartTotalRevenue.toLocaleString('vi-VN')}đ`}
             />
 

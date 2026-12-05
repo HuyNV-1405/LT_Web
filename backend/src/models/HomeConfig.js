@@ -35,27 +35,19 @@ const homeConfigSchema = new mongoose.Schema(
       type: [mainBannerSchema],
       default: [
         {
-          imageUrl: '',
+          imageUrl: '/images/banners/main-1.jpg',
           badge: 'BLACK FRIDAY',
           title: 'Thứ 6 đen tối — Săn deal ngập lối',
           highlight: 'ĐỒNG GIẢM TỪ 40%',
           sub: 'Quà tặng cho đơn từ 199K • Freeship 0Đ khi mua từ 2 cuốn',
           link: '/books',
         },
-        {
-          imageUrl: '',
-          badge: 'SÁCH MỚI PHÁT HÀNH',
-          title: 'Kì Diệu Mở Ra — Sách Hay Mỗi Ngày',
-          highlight: 'CHỈ TỪ 77.000Đ',
-          sub: 'Cam kết 100% sách bản quyền chính hãng • Mở hộp kiểm tra khi nhận hàng',
-          link: '/books?sort=newest',
-        },
       ],
     },
     sideBannerTop: {
       type: sideBannerSchema,
       default: {
-        imageUrl: '',
+        imageUrl: '/images/banners/side-top.jpg',
         title: 'QUÀ TẶNG ĐỘC QUYỀN',
         badge: 'ĐƠN HÀNG TỪ 199K',
         highlight: '',
@@ -66,7 +58,7 @@ const homeConfigSchema = new mongoose.Schema(
     sideBannerBottom: {
       type: sideBannerSchema,
       default: {
-        imageUrl: '',
+        imageUrl: '/images/banners/side-bottom.jpg',
         title: 'ĐỒNG GIẢM TỪ',
         badge: '',
         highlight: '40%',

@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import api from '../../services/api';
 import { addToCart } from '../../store/cartSlice';
+import { triggerFlyToCart } from '../../utils/flyToCart';
 
 const BookDetailPage = () => {
   const { id } = useParams();
@@ -56,7 +57,8 @@ const BookDetailPage = () => {
     : 0;
   const isOutOfStock = book.stock <= 0;
 
-  const handleAddToCart = () => {
+  const handleAddToCart = (e) => {
+    triggerFlyToCart(e?.currentTarget);
     dispatch(addToCart({ book, quantity }));
     setAddedMsg('Đã thêm sản phẩm vào giỏ hàng!');
     setTimeout(() => setAddedMsg(''), 2500);

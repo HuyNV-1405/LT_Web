@@ -17,25 +17,17 @@ import BookCard from '../../components/book/BookCard';
 
 const DEFAULT_HERO_SLIDES = [
   {
-    imageUrl: '',
+    imageUrl: '/images/banners/main-1.jpg',
     badge: 'BLACK FRIDAY',
     title: 'Thứ 6 đen tối — Săn deal ngập lối',
     highlight: 'ĐỒNG GIẢM TỪ 40%',
     sub: 'Quà tặng cho đơn từ 199K • Freeship 0Đ khi mua từ 2 cuốn',
     link: '/books',
   },
-  {
-    imageUrl: '',
-    badge: 'SÁCH MỚI PHÁT HÀNH',
-    title: 'Kì Diệu Mở Ra — Sách Hay Mỗi Ngày',
-    highlight: 'CHỈ TỪ 77.000Đ',
-    sub: 'Cam kết 100% sách bản quyền chính hãng • Mở hộp kiểm tra khi nhận hàng',
-    link: '/books?sort=newest',
-  },
 ];
 
 const DEFAULT_SIDE_TOP = {
-  imageUrl: '',
+  imageUrl: '/images/banners/side-top.jpg',
   title: 'QUÀ TẶNG ĐỘC QUYỀN',
   badge: 'ĐƠN HÀNG TỪ 199K',
   sub: 'Tặng Bookmark bồi cứng & Sticker phủ nhũ',
@@ -43,7 +35,7 @@ const DEFAULT_SIDE_TOP = {
 };
 
 const DEFAULT_SIDE_BOTTOM = {
-  imageUrl: '',
+  imageUrl: '/images/banners/side-bottom.jpg',
   title: 'ĐỒNG GIẢM TỪ',
   highlight: '40%',
   sub: 'Toàn bộ sách nổi bật trong tháng',
@@ -171,13 +163,13 @@ const HomePage = () => {
         </aside>
 
         {/* Cột giữa: Banner chính (Slider) */}
-        <div className="relative overflow-hidden rounded-md lg:col-span-6 xl:col-span-7">
+        <div className="relative overflow-hidden rounded-md bg-[#160405] lg:col-span-6 lg:h-[460px] xl:col-span-7">
           {currentSlide.imageUrl ? (
-            <Link to={currentSlide.link || '/books'} className="block h-full min-h-[320px] w-full">
+            <Link to={currentSlide.link || '/books'} className="block h-full w-full">
               <img
                 src={currentSlide.imageUrl}
                 alt={currentSlide.title || 'Banner chính'}
-                className="h-full min-h-[320px] max-h-[380px] w-full object-cover"
+                className="h-full w-full object-cover"
               />
             </Link>
           ) : (
@@ -236,16 +228,16 @@ const HomePage = () => {
         </div>
 
         {/* Cột phải: 2 banner nhỏ xếp chồng */}
-        <div className="grid grid-cols-2 gap-4 lg:col-span-3 lg:grid-cols-1">
+        <div className="grid grid-cols-2 gap-4 lg:col-span-3 lg:h-[460px] lg:grid-cols-1 lg:grid-rows-2">
           {sideTop.imageUrl ? (
             <Link
               to={sideTop.link || '/books'}
-              className="block overflow-hidden rounded-md transition hover:brightness-105"
+              className="block h-full w-full overflow-hidden rounded-md bg-[#160405] transition hover:brightness-105"
             >
               <img
                 src={sideTop.imageUrl}
                 alt={sideTop.title || 'Banner khuyến mãi 1'}
-                className="h-full min-h-[150px] max-h-[182px] w-full object-cover"
+                className="h-full w-full object-cover"
               />
             </Link>
           ) : (
@@ -266,12 +258,12 @@ const HomePage = () => {
           {sideBottom.imageUrl ? (
             <Link
               to={sideBottom.link || '/books?sort=price_asc'}
-              className="block overflow-hidden rounded-md transition hover:brightness-105"
+              className="block h-full w-full overflow-hidden rounded-md bg-[#160405] transition hover:brightness-105"
             >
               <img
                 src={sideBottom.imageUrl}
                 alt={sideBottom.title || 'Banner khuyến mãi 2'}
-                className="h-full min-h-[150px] max-h-[182px] w-full object-cover"
+                className="h-full w-full object-cover"
               />
             </Link>
           ) : (

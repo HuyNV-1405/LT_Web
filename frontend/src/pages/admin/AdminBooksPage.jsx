@@ -1,6 +1,37 @@
-import { useEffect, useMemo, useState } from 'react';
-import { Search, X } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Search, Upload, X } from 'lucide-react';
 import api from '../../services/api';
+
+const readBookCoverFile = (file) =>
+  new Promise((resolve, reject) => {
+    if (!file || !file.type.startsWith('image/')) {
+      reject(new Error('Vui lòng chọn file ảnh hợp lệ (JPG, PNG, WEBP...)'));
+      return;
+    }
+    if (file.size > 10 * 1024 * 1024) {
+      reject(new Error('Ảnh vượt quá 10MB, vui lòng chọn ảnh nhỏ hơn'));
+      return;
+    }
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('Không thể đọc file ảnh'));
+    reader.onload = () => {
+      const img = new window.Image();
+      img.onerror = () => reject(new Error('File ảnh không hợp lệ'));
+      img.onload = () => {
+        const maxSide = 720;
+        const scale = Math.max(img.width, img.height) > maxSide ? maxSide / Math.max(img.width, img.height) : 1;
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        const mime = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
+        resolve(canvas.toDataURL(mime, 0.85));
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
 
 const EMPTY_FORM = {
   title: '',
@@ -21,6 +52,17 @@ const AdminBooksPage = () => {
   const [editingId, setEditingId] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [filterCategory, setFilterCategory] = useState('');
+  const fileInputRef = useRef(null);
+
+  const handleSelectImageFile = async (file) => {
+    if (!file) return;
+    try {
+      const dataUrl = await readBookCoverFile(file);
+      setForm((prev) => ({ ...prev, image: dataUrl }));
+    } catch (err) {
+      alert(err.message || 'Tải ảnh thất bại');
+    }
+  };
 
   const fetchData = async () => {
     const [booksRes, catRes] = await Promise.all([
@@ -166,13 +208,62 @@ const AdminBooksPage = () => {
           placeholder="Số lượng tồn kho"
           className="rounded border border-slate-300 px-3 py-2 text-sm focus:border-[#8f191a] focus:outline-none"
         />
-        <input
-          type="url"
-          value={form.image}
-          onChange={(e) => setForm({ ...form, image: e.target.value })}
-          placeholder="URL ảnh bìa (tùy chọn)"
-          className="rounded border border-slate-300 px-3 py-2 text-sm focus:border-[#8f191a] focus:outline-none"
-        />
+        <div
+          onDragOver={(e) => e.preventDefault()}
+          onDrop={(e) => {
+            e.preventDefault();
+            handleSelectImageFile(e.dataTransfer?.files?.[0]);
+          }}
+          className="flex items-center gap-2"
+        >
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="image/*"
+            className="hidden"
+            onChange={(e) => {
+              handleSelectImageFile(e.target.files?.[0]);
+              e.target.value = '';
+            }}
+          />
+          {form.image && (
+            <div className="relative shrink-0">
+              <img
+                src={form.image}
+                alt="Preview"
+                className="h-9 w-9 rounded border border-slate-200 object-cover"
+              />
+              <button
+                type="button"
+                onClick={() => setForm({ ...form, image: '' })}
+                className="absolute -right-1.5 -top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-[#d70018] text-white"
+                title="Xóa ảnh"
+              >
+                <X className="h-2.5 w-2.5" />
+              </button>
+            </div>
+          )}
+          <input
+            type="text"
+            value={form.image.startsWith('data:image/') ? '' : form.image}
+            onChange={(e) => setForm({ ...form, image: e.target.value })}
+            placeholder={
+              form.image.startsWith('data:image/')
+                ? 'Đã chọn ảnh từ máy tính'
+                : 'Link ảnh hoặc chọn từ máy...'
+            }
+            className="min-w-0 flex-1 rounded border border-slate-300 px-3 py-2 text-sm focus:border-[#8f191a] focus:outline-none"
+          />
+          <button
+            type="button"
+            onClick={() => fileInputRef.current?.click()}
+            className="inline-flex shrink-0 items-center gap-1 rounded border border-[#8f191a] bg-red-50/60 px-2.5 py-2 text-xs font-bold text-[#8f191a] transition hover:bg-red-100"
+            title="Chọn ảnh từ máy tính"
+          >
+            <Upload className="h-3.5 w-3.5" />
+            Chọn ảnh
+          </button>
+        </div>
         <textarea
           rows={2}
           value={form.description}

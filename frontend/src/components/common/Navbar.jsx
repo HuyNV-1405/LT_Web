@@ -278,6 +278,7 @@ const Navbar = () => {
 
             {/* Giỏ hàng */}
             <Link
+              id="navbar-cart-target"
               to="/cart"
               className="relative flex items-center gap-2 rounded px-2 py-1.5 transition hover:bg-white/10"
             >
