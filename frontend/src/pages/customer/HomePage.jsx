@@ -60,6 +60,59 @@ const BRANDS = [
 
 const PAGE_SIZE = 6;
 
+const CategoryBooksSection = ({ category, books }) => {
+  const [offset, setOffset] = useState(0);
+  const maxOffset = Math.max(0, books.length - PAGE_SIZE);
+  const visibleBooks = books.slice(offset, offset + PAGE_SIZE);
+
+  return (
+    <section className="rounded-lg border border-slate-200 bg-white p-4 sm:p-5">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <h2 className="flex items-center gap-2 text-lg font-extrabold uppercase text-[#8f191a]">
+          <BookOpen className="h-5 w-5 text-[#8f191a]" />
+          {category.name}
+        </h2>
+        <div className="flex items-center gap-3">
+          {books.length > PAGE_SIZE && (
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                disabled={offset <= 0}
+                onClick={() => setOffset((prev) => Math.max(0, prev - 1))}
+                className="flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white text-[#8f191a] transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-35"
+                aria-label={`${category.name} trước`}
+              >
+                <ArrowLeft className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                disabled={offset >= maxOffset}
+                onClick={() => setOffset((prev) => Math.min(maxOffset, prev + 1))}
+                className="flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white text-[#8f191a] transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-35"
+                aria-label={`${category.name} tiếp`}
+              >
+                <ArrowRight className="h-4 w-4" />
+              </button>
+            </div>
+          )}
+          <Link
+            to={`/books?category=${category._id}`}
+            className="text-xs font-semibold text-[#8f191a] hover:underline"
+          >
+            Xem tất cả →
+          </Link>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+        {visibleBooks.map((book) => (
+          <BookCard key={book._id} book={book} />
+        ))}
+      </div>
+    </section>
+  );
+};
+
 const HomePage = () => {
   const [books, setBooks] = useState([]);
   const [categories, setCategories] = useState([]);
@@ -73,7 +126,7 @@ const HomePage = () => {
     const fetchData = async () => {
       try {
         const [booksRes, catRes, configRes] = await Promise.all([
-          api.get('/books?limit=12&sort=newest'),
+          api.get('/books?limit=100&sort=newest'),
           api.get('/categories'),
           api.get('/home-config').catch(() => ({ data: null })),
         ]);
@@ -378,6 +431,16 @@ const HomePage = () => {
           </div>
         )}
       </section>
+
+      {/* CÁC KHỐI SÁCH THEO TỪNG DANH MỤC (THEO THỨ TỰ ADMIN ĐÃ SẮP XẾP) */}
+      {!loading &&
+        categories.map((cat) => {
+          const catBooks = books.filter(
+            (b) => String(b.category?._id || b.category) === String(cat._id)
+          );
+          if (catBooks.length === 0) return null;
+          return <CategoryBooksSection key={cat._id} category={cat} books={catBooks} />;
+        })}
 
       {/* KHỐI THƯƠNG HIỆU NỔI BẬT */}
       <section className="rounded-lg border border-slate-200 bg-white p-4 sm:p-5">

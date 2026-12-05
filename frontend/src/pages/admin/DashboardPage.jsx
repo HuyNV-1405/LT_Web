@@ -570,10 +570,18 @@ const DashboardPage = () => {
                 const percent =
                   totalOrders > 0 ? Math.round((count / totalOrders) * 1000) / 10 : 0;
 
+                const orderQuery = new URLSearchParams({ status: item.key, timeMode: mode });
+                if (mode === 'month') {
+                  orderQuery.set('month', String(selectedMonth));
+                  orderQuery.set('year', String(selectedYear));
+                } else {
+                  orderQuery.set('date', selectedDate);
+                }
+
                 return (
                   <Link
                     key={item.key}
-                    to={`/admin/orders?status=${item.key}`}
+                    to={`/admin/orders?${orderQuery.toString()}`}
                     className={`block rounded-md border p-4 transition hover:border-[#8f191a] hover:shadow-sm ${item.cardCls}`}
                   >
                     <div className="flex items-center justify-between gap-2">

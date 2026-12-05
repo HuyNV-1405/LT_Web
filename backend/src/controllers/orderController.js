@@ -192,20 +192,138 @@ export const cancelMyOrder = async (req, res, next) => {
   }
 };
 
+const VN_OFFSET_MS = 7 * 60 * 60 * 1000;
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+const vnStartOfDayToUtc = (year, monthIndex, day) =>
+  new Date(Date.UTC(year, monthIndex, day, 0, 0, 0, 0) - VN_OFFSET_MS);
+
+const buildOrderTimeRange = ({ timeMode, date, month, year }) => {
+  if (!timeMode || timeMode === 'all') return null;
+
+  const nowVn = new Date(Date.now() + VN_OFFSET_MS);
+  if (timeMode === 'month') {
+    const y = Number(year) || nowVn.getUTCFullYear();
+    const m = Math.min(12, Math.max(1, Math.floor(Number(month) || nowVn.getUTCMonth() + 1)));
+    return {
+      $gte: vnStartOfDayToUtc(y, m - 1, 1),
+      $lt: vnStartOfDayToUtc(y, m, 1),
+    };
+  }
+
+  let y = nowVn.getUTCFullYear();
+  let m = nowVn.getUTCMonth() + 1;
+  let d = nowVn.getUTCDate();
+  if (typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date.trim())) {
+    const [py, pm, pd] = date.trim().split('-').map(Number);
+    const check = new Date(Date.UTC(py, pm - 1, pd));
+    if (check.getUTCFullYear() === py && check.getUTCMonth() === pm - 1 && check.getUTCDate() === pd) {
+      y = py;
+      m = pm;
+      d = pd;
+    }
+  }
+
+  if (timeMode === 'day') {
+    const start = vnStartOfDayToUtc(y, m - 1, d);
+    return { $gte: start, $lt: new Date(start.getTime() + DAY_MS) };
+  }
+
+  if (timeMode === 'week') {
+    const anchor = new Date(Date.UTC(y, m - 1, d));
+    const dow = anchor.getUTCDay();
+    const diffToMon = dow === 0 ? -6 : 1 - dow;
+    const mon = new Date(anchor.getTime() + diffToMon * DAY_MS);
+    const start = vnStartOfDayToUtc(mon.getUTCFullYear(), mon.getUTCMonth(), mon.getUTCDate());
+    return { $gte: start, $lt: new Date(start.getTime() + 7 * DAY_MS) };
+  }
+
+  return null;
+};
+
 export const getAllOrders = async (req, res, next) => {
   try {
-    const { status } = req.query || {};
+    const {
+      status = '',
+      search = '',
+      timeMode = 'all',
+      date = '',
+      month = '',
+      year = '',
+      page = 1,
+      limit = 10,
+    } = req.query || {};
+
     if (status !== undefined && status !== '') {
       if (typeof status !== 'string' || !VALID_ORDER_STATUSES.includes(status)) {
         return res.status(400).json({ message: 'Trạng thái lọc đơn hàng không hợp lệ' });
       }
     }
 
-    const filter = status ? { status } : {};
-    const orders = await Order.find(filter)
+    const baseFilter = {};
+    const timeRange = buildOrderTimeRange({ timeMode, date, month, year });
+    if (timeRange) {
+      baseFilter.createdAt = timeRange;
+    }
+
+    const allMatched = await Order.find(baseFilter)
       .populate('user', 'name email')
       .sort({ createdAt: -1 });
-    res.status(200).json(orders);
+
+    const trimmedSearch = typeof search === 'string' ? search.trim().toLowerCase() : '';
+    const cleanedCode = trimmedSearch.replace(/^#/, '');
+
+    const searchedOrders = trimmedSearch
+      ? allMatched.filter((order) => {
+          const idStr = String(order._id || '').toLowerCase();
+          const fullName = String(order.shippingAddress?.fullName || '').toLowerCase();
+          const phone = String(order.shippingAddress?.phone || '').toLowerCase();
+          const email = String(order.user?.email || '').toLowerCase();
+          return (
+            idStr.includes(cleanedCode) ||
+            fullName.includes(trimmedSearch) ||
+            phone.includes(trimmedSearch) ||
+            email.includes(trimmedSearch)
+          );
+        })
+      : allMatched;
+
+    const statusCounts = {
+      all: searchedOrders.length,
+      pending: 0,
+      confirmed: 0,
+      shipping: 0,
+      completed: 0,
+      cancelled: 0,
+    };
+    for (const order of searchedOrders) {
+      if (Object.prototype.hasOwnProperty.call(statusCounts, order.status)) {
+        statusCounts[order.status] += 1;
+      }
+    }
+
+    const filteredOrders = status
+      ? searchedOrders.filter((order) => order.status === status)
+      : searchedOrders;
+
+    const pageNum = Math.max(1, Math.floor(Number(page) || 1));
+    const limitNum = Math.min(50, Math.max(1, Math.floor(Number(limit) || 10)));
+    const total = filteredOrders.length;
+    const totalPages = Math.max(1, Math.ceil(total / limitNum));
+    const safePage = Math.min(pageNum, totalPages);
+    const startIdx = (safePage - 1) * limitNum;
+    const paginatedOrders = filteredOrders.slice(startIdx, startIdx + limitNum);
+
+    res.status(200).json({
+      orders: paginatedOrders,
+      pagination: {
+        total,
+        page: safePage,
+        limit: limitNum,
+        totalPages,
+      },
+      statusCounts,
+    });
   } catch (error) {
     next(error);
   }

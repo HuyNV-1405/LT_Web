@@ -17,3 +17,6 @@ frontend/dist/
 *.log
 .DS_Store
 Thumbs.db
+
+# Tài liệu nội bộ nhóm (không đẩy lên Git)
+CONTRIBUTING.md
