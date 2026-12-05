@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { Search, X } from 'lucide-react';
 import api from '../../services/api';
 
 const EMPTY_FORM = {
@@ -18,15 +19,30 @@ const AdminBooksPage = () => {
   const [categories, setCategories] = useState([]);
   const [form, setForm] = useState(EMPTY_FORM);
   const [editingId, setEditingId] = useState(null);
+  const [searchTerm, setSearchTerm] = useState('');
+  const [filterCategory, setFilterCategory] = useState('');
 
   const fetchData = async () => {
     const [booksRes, catRes] = await Promise.all([
-      api.get('/books?limit=50'),
+      api.get('/books?limit=100'),
       api.get('/categories'),
     ]);
     setBooks(booksRes.data.books || []);
     setCategories(catRes.data || []);
   };
+
+  const filteredBooks = useMemo(() => {
+    const q = searchTerm.trim().toLowerCase();
+    return books.filter((book) => {
+      const matchCategory = !filterCategory || book.category?._id === filterCategory;
+      const matchSearch =
+        !q ||
+        book.title?.toLowerCase().includes(q) ||
+        book.author?.toLowerCase().includes(q) ||
+        book.publisher?.toLowerCase().includes(q);
+      return matchCategory && matchSearch;
+    });
+  }, [books, searchTerm, filterCategory]);
 
   useEffect(() => {
     fetchData().catch(console.error);
@@ -67,6 +83,7 @@ const AdminBooksPage = () => {
       image: book.image || '',
       description: book.description || '',
     });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleDelete = async (id) => {
@@ -129,7 +146,7 @@ const AdminBooksPage = () => {
           min={0}
           value={form.price}
           onChange={(e) => setForm({ ...form, price: e.target.value })}
-          placeholder="Giá bán (đ)"
+          placeholder="Giá bán (VNĐ)"
           className="rounded border border-slate-300 px-3 py-2 text-sm focus:border-[#8f191a] focus:outline-none"
         />
         <input
@@ -137,7 +154,7 @@ const AdminBooksPage = () => {
           min={0}
           value={form.originalPrice}
           onChange={(e) => setForm({ ...form, originalPrice: e.target.value })}
-          placeholder="Giá bìa gốc (đ, tùy chọn)"
+          placeholder="Giá bìa gốc (VNĐ, tùy chọn)"
           className="rounded border border-slate-300 px-3 py-2 text-sm focus:border-[#8f191a] focus:outline-none"
         />
         <input
@@ -182,6 +199,50 @@ const AdminBooksPage = () => {
         </div>
       </form>
 
+      {/* Thanh tìm kiếm & lọc danh sách sách */}
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-slate-200 bg-white px-4 py-3">
+        <div className="flex flex-1 flex-wrap items-center gap-3">
+          <div className="relative min-w-[240px] flex-1 max-w-md">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <input
+              type="text"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              placeholder="Tìm nhanh theo tên sách, tác giả, NXB..."
+              className="w-full rounded border border-slate-300 py-2 pl-9 pr-8 text-sm focus:border-[#8f191a] focus:outline-none"
+            />
+            {searchTerm && (
+              <button
+                type="button"
+                onClick={() => setSearchTerm('')}
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                aria-label="Xóa từ khóa"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            )}
+          </div>
+
+          <select
+            value={filterCategory}
+            onChange={(e) => setFilterCategory(e.target.value)}
+            className="rounded border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#8f191a] focus:outline-none"
+          >
+            <option value="">Tất cả danh mục</option>
+            {categories.map((c) => (
+              <option key={c._id} value={c._id}>
+                {c.name}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <span className="text-xs font-medium text-slate-500">
+          Hiển thị <strong className="text-[#222]">{filteredBooks.length}</strong> / {books.length}{' '}
+          cuốn sách
+        </span>
+      </div>
+
       <div className="overflow-x-auto rounded-md border border-slate-200 bg-white">
         <table className="w-full text-left text-sm">
           <thead className="border-b border-slate-200 bg-slate-50 text-xs uppercase text-slate-600">
@@ -194,7 +255,14 @@ const AdminBooksPage = () => {
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
-            {books.map((book) => (
+            {filteredBooks.length === 0 ? (
+              <tr>
+                <td colSpan={5} className="px-4 py-8 text-center text-sm text-slate-500">
+                  Không tìm thấy cuốn sách nào phù hợp.
+                </td>
+              </tr>
+            ) : (
+              filteredBooks.map((book) => (
               <tr key={book._id} className="hover:bg-slate-50/60">
                 <td className="px-4 py-3">
                   <div className="flex items-center gap-3">
@@ -211,10 +279,10 @@ const AdminBooksPage = () => {
                 </td>
                 <td className="px-4 py-3 text-slate-600">{book.category?.name}</td>
                 <td className="px-4 py-3">
-                  <p className="font-bold text-[#d70018]">{book.price.toLocaleString('vi-VN')}đ</p>
+                  <p className="font-bold text-[#d70018]">{book.price.toLocaleString('vi-VN')} VNĐ</p>
                   {book.originalPrice > book.price && (
                     <p className="text-xs text-slate-400 line-through">
-                      {book.originalPrice.toLocaleString('vi-VN')}đ
+                      {book.originalPrice.toLocaleString('vi-VN')} VNĐ
                     </p>
                   )}
                 </td>
@@ -242,7 +310,8 @@ const AdminBooksPage = () => {
                   </button>
                 </td>
               </tr>
-            ))}
+              ))
+            )}
           </tbody>
         </table>
       </div>

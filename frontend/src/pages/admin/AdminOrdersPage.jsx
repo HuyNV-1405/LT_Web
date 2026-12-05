@@ -1,16 +1,19 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { AlertCircle, Package, RefreshCw } from 'lucide-react';
 import api from '../../services/api';
 
 const STATUS_META = {
   pending: { label: 'Chờ xác nhận', cls: 'bg-amber-100 text-amber-800' },
+  confirmed: { label: 'Xác nhận & Đóng hàng', cls: 'bg-indigo-100 text-indigo-800' },
   shipping: { label: 'Đang giao', cls: 'bg-blue-100 text-blue-800' },
   completed: { label: 'Hoàn tất', cls: 'bg-emerald-100 text-emerald-800' },
   cancelled: { label: 'Đã hủy', cls: 'bg-rose-100 text-rose-800' },
 };
 
 const ALLOWED_TRANSITIONS = {
-  pending: ['pending', 'shipping', 'cancelled'],
+  pending: ['pending', 'confirmed', 'cancelled'],
+  confirmed: ['confirmed', 'shipping', 'cancelled'],
   shipping: ['shipping', 'completed', 'cancelled'],
   completed: ['completed'],
   cancelled: ['cancelled'],
@@ -37,12 +40,24 @@ const formatDate = (value) => {
 };
 
 const AdminOrdersPage = () => {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const rawStatus = searchParams.get('status') || '';
+  const statusFilter = Object.prototype.hasOwnProperty.call(STATUS_META, rawStatus)
+    ? rawStatus
+    : '';
+
   const [orders, setOrders] = useState([]);
-  const [statusFilter, setStatusFilter] = useState('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [updatingId, setUpdatingId] = useState(null);
   const requestIdRef = useRef(0);
+
+  const handleFilterChange = (nextStatus) => {
+    const next = new URLSearchParams(searchParams);
+    if (nextStatus) next.set('status', nextStatus);
+    else next.delete('status');
+    setSearchParams(next);
+  };
 
   const fetchOrders = useCallback(
     async ({ silent = false } = {}) => {
@@ -109,12 +124,7 @@ const AdminOrdersPage = () => {
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-xl font-extrabold uppercase text-[#8f191a]">Quản lý Đơn hàng</h1>
-          <p className="mt-0.5 text-xs text-slate-500">
-            Cập nhật trạng thái đơn hàng theo luồng một chiều: Chờ xác nhận → Đang giao → Hoàn tất
-          </p>
-        </div>
+        <h1 className="text-xl font-extrabold uppercase text-[#8f191a]">Quản lý Đơn hàng</h1>
 
         <div className="flex items-center gap-2">
           <label htmlFor="order-status-filter" className="text-xs font-semibold text-slate-600">
@@ -123,11 +133,12 @@ const AdminOrdersPage = () => {
           <select
             id="order-status-filter"
             value={statusFilter}
-            onChange={(e) => setStatusFilter(e.target.value)}
+            onChange={(e) => handleFilterChange(e.target.value)}
             className="rounded border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#8f191a] focus:outline-none"
           >
             <option value="">Tất cả trạng thái</option>
             <option value="pending">Chờ xác nhận</option>
+            <option value="confirmed">Xác nhận &amp; Đóng hàng</option>
             <option value="shipping">Đang giao</option>
             <option value="completed">Hoàn tất</option>
             <option value="cancelled">Đã hủy</option>

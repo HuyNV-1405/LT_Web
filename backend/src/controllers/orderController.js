@@ -2,12 +2,13 @@ import mongoose from 'mongoose';
 import Order from '../models/Order.js';
 import Book from '../models/Book.js';
 
-const VALID_ORDER_STATUSES = ['pending', 'shipping', 'completed', 'cancelled'];
+const VALID_ORDER_STATUSES = ['pending', 'confirmed', 'shipping', 'completed', 'cancelled'];
 const VALID_PAYMENT_METHODS = ['COD', 'BANK_TRANSFER'];
 const ALLOWED_SOURCE_STATUSES = {
-  shipping: ['pending'],
+  confirmed: ['pending'],
+  shipping: ['confirmed'],
   completed: ['shipping'],
-  cancelled: ['pending', 'shipping'],
+  cancelled: ['pending', 'confirmed', 'shipping'],
 };
 
 const isValidObjectId = (id) => {
@@ -242,7 +243,10 @@ export const updateOrderStatus = async (req, res, next) => {
       if (existingOrder.status === 'cancelled' || existingOrder.status === 'completed') {
         return res.status(400).json({ message: 'Không thể thay đổi trạng thái đơn đã hoàn tất hoặc đã hủy' });
       }
-      if (existingOrder.status === 'pending' && status === 'completed') {
+      if (existingOrder.status === 'pending' && status === 'shipping') {
+        return res.status(400).json({ message: 'Đơn hàng phải được Xác nhận & Đóng hàng trước khi chuyển sang Đang giao' });
+      }
+      if ((existingOrder.status === 'pending' || existingOrder.status === 'confirmed') && status === 'completed') {
         return res.status(400).json({ message: 'Đơn hàng phải qua trạng thái Đang giao trước khi Hoàn tất' });
       }
       return res.status(400).json({ message: 'Chuyển trạng thái đơn hàng không hợp lệ' });

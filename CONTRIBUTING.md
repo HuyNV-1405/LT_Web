@@ -46,6 +46,7 @@ Tất cả các trang mới hoặc chỉnh sửa **bắt buộc dùng đúng b�
 
 ### Quy chuẩn màu Badge trạng thái đơn hàng (dùng thống nhất ở cả Khách & Admin)
 - `pending` (**Chờ xác nhận**): `bg-amber-100 text-amber-800`
+- `confirmed` (**Xác nhận & Đóng hàng**): `bg-indigo-100 text-indigo-800`
 - `shipping` (**Đang giao**): `bg-blue-100 text-blue-800`
 - `completed` (**Hoàn tất**): `bg-emerald-100 text-emerald-800`
 - `cancelled` (**Đã hủy**): `bg-rose-100 text-rose-800`

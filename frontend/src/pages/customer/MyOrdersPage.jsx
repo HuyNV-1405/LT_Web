@@ -14,6 +14,7 @@ import api from '../../services/api';
 
 const STATUS_LABELS = {
   pending: { label: 'Chờ xác nhận', cls: 'bg-amber-100 text-amber-800' },
+  confirmed: { label: 'Xác nhận & Đóng hàng', cls: 'bg-indigo-100 text-indigo-800' },
   shipping: { label: 'Đang giao', cls: 'bg-blue-100 text-blue-800' },
   completed: { label: 'Hoàn tất', cls: 'bg-emerald-100 text-emerald-800' },
   cancelled: { label: 'Đã hủy', cls: 'bg-rose-100 text-rose-800' },

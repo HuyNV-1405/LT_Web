@@ -5,6 +5,7 @@ import bookRoutes from './bookRoutes.js';
 import orderRoutes from './orderRoutes.js';
 import userRoutes from './userRoutes.js';
 import dashboardRoutes from './dashboardRoutes.js';
+import homeConfigRoutes from './homeConfigRoutes.js';
 
 const router = express.Router();
 
@@ -18,5 +19,6 @@ router.use('/books', bookRoutes);
 router.use('/orders', orderRoutes);
 router.use('/users', userRoutes);
 router.use('/dashboard', dashboardRoutes);
+router.use('/home-config', homeConfigRoutes);
 
 export default router;

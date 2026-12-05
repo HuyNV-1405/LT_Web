@@ -1,5 +1,5 @@
 import { Link, NavLink, Outlet } from 'react-router-dom';
-import { LayoutDashboard, FolderTree, BookMarked, Package, Users, ArrowLeft } from 'lucide-react';
+import { LayoutDashboard, FolderTree, BookMarked, Package, Users, ArrowLeft, SlidersHorizontal } from 'lucide-react';
 
 const navItems = [
   { to: '/admin', label: 'Thống kê', icon: LayoutDashboard, end: true },
@@ -7,6 +7,7 @@ const navItems = [
   { to: '/admin/books', label: 'Quản lý Sách', icon: BookMarked },
   { to: '/admin/orders', label: 'Quản lý Đơn hàng', icon: Package },
   { to: '/admin/users', label: 'Quản lý Người dùng', icon: Users },
+  { to: '/admin/homepage', label: 'Giao diện Trang chủ', icon: SlidersHorizontal },
 ];
 
 const AdminLayout = () => {
