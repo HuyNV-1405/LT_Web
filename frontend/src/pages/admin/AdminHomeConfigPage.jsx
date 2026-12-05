@@ -201,10 +201,7 @@ const FeaturedBookManager = ({
       {/* Cột trái: Danh sách đang hiển thị trên trang chủ */}
       <div className="rounded-md border border-slate-200 bg-white p-4 lg:col-span-7">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-          <div>
-            <h2 className="text-base font-extrabold uppercase text-[#8f191a]">{title}</h2>
-            <p className="text-xs text-slate-500">{subtitle}</p>
-          </div>
+          <h2 className="text-base font-extrabold uppercase text-[#8f191a]">{title}</h2>
           <span
             className={`rounded-full px-3 py-1 text-xs font-bold ${
               isFull ? 'bg-rose-100 text-[#d70018]' : 'bg-amber-100 text-amber-800'
@@ -442,7 +439,7 @@ const AdminHomeConfigPage = () => {
           type="button"
           disabled={saving}
           onClick={handleSave}
-          className="inline-flex items-center gap-2 rounded bg-[#d70018] px-5 py-2.5 text-xs font-bold uppercase tracking-wide text-white transition hover:bg-[#b50014] disabled:opacity-60"
+          className="inline-flex items-center gap-2 rounded bg-[#8f191a] px-5 py-2.5 text-xs font-bold uppercase tracking-wide text-white transition hover:bg-[#741314] disabled:opacity-60"
         >
           <Save className="h-4 w-4" />
           {saving ? 'Đang lưu...' : 'Lưu thay đổi'}
@@ -507,15 +504,9 @@ const AdminHomeConfigPage = () => {
           {/* 1. Banner lớn giữa (Slider) */}
           <div className="rounded-md border border-slate-200 bg-white p-5">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-              <div>
-                <h2 className="text-base font-extrabold uppercase text-[#8f191a]">
-                  1. Ảnh Banner chính giữa (Slider)
-                </h2>
-                <p className="text-xs text-slate-500">
-                  Kéo thả hoặc chọn ảnh từ máy tính (tối đa {MAX_MAIN_BANNERS} slide). Sau khi chọn
-                  xong bấm <strong>Lưu thay đổi</strong> ở góc trên.
-                </p>
-              </div>
+              <h2 className="text-base font-extrabold uppercase text-[#8f191a]">
+                1. Ảnh Banner chính giữa (Slider)
+              </h2>
               <button
                 type="button"
                 disabled={mainBanners.length >= MAX_MAIN_BANNERS}

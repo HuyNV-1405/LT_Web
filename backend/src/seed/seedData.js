@@ -62,7 +62,7 @@ const seed = async () => {
         originalPrice: 111000,
         stock: 30,
         category: categories[4]._id,
-        image: 'https://placehold.co/360x360/d8f3dc/1b4332?text=Anh+Den+Ki+Ao',
+        image: '/images/books/anh-den-ki-ao.jpg',
         description: 'Tập 2 không chỉ xoay quanh những món đồ kỳ diệu, mà còn hé lộ bí mật quá khứ, tình bạn và những hy sinh thầm lặng.',
       },
       {
@@ -73,7 +73,7 @@ const seed = async () => {
         originalPrice: 119000,
         stock: 42,
         category: categories[0]._id,
-        image: 'https://placehold.co/360x360/fef9c3/713f12?text=Phai+Long+Voi+Co+Don',
+        image: '/images/books/phai-long-voi-co-don.jpg',
         description: 'Cuốn sách mang đến góc nhìn dịu dàng về nỗi cô đơn và cách yêu thương chính mình.',
       },
       {
@@ -117,7 +117,7 @@ const seed = async () => {
         originalPrice: 119000,
         stock: 35,
         category: categories[5]._id,
-        image: 'https://placehold.co/360x360/1e3a8a/dbeafe?text=Khoa+Hoc+AI',
+        image: '/images/books/khoa-hoc-ai.jpg',
         description: 'Cẩm nang thực hành trí tuệ nhân tạo ứng dụng trong học tập và công việc.',
       },
       {
@@ -161,7 +161,7 @@ const seed = async () => {
         originalPrice: 389000,
         stock: 12,
         category: categories[2]._id,
-        image: 'https://placehold.co/360x360/dcfce7/14532d?text=Vuon+Bach+Thu',
+        image: '/images/books/vuon-bach-thu.jpg',
         description: 'Câu chuyện hài hước, ấm áp về chàng trai tiếp quản vườn bách thú kỳ lạ.',
       },
     ]);

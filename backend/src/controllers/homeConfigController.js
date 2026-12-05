@@ -65,7 +65,7 @@ const sanitizeBannerItem = (item = {}, fallbackLink = '/books') => ({
 const ensureDefaultBannersAndBooks = async (config) => {
   let changed = false;
 
-  // Chuyển mọi đường dẫn .webp cũ không còn tồn tại hoặc trống sang bộ ảnh AI mới (.jpg)
+  // Đảm bảo các banner mặc định luôn có ảnh hợp lệ
   if (Array.isArray(config.mainBanners)) {
     const cleaned = config.mainBanners.filter((b) => b?.imageUrl !== '/images/banners/main-2.webp');
     if (cleaned.length !== config.mainBanners.length) {

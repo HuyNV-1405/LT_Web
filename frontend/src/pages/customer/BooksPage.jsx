@@ -61,7 +61,7 @@ const BooksPage = () => {
 
   return (
     <div className="space-y-4">
-      {/* Breadcrumb giống ảnh 5 */}
+      {/* Breadcrumb */}
       <nav className="text-xs text-slate-500">
         <Link to="/" className="hover:text-[#8f191a]">
           Trang chủ
@@ -71,7 +71,7 @@ const BooksPage = () => {
       </nav>
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-        {/* SIDEBAR LỌC BÊN TRÁI GIỐNG ẢNH 5 */}
+        {/* SIDEBAR LỌC BÊN TRÁI */}
         <aside className="space-y-4 lg:col-span-3">
           {/* Hộp lọc Danh mục */}
           <div className="rounded-md border border-slate-200 bg-white">
@@ -176,7 +176,7 @@ const BooksPage = () => {
           </div>
         </aside>
 
-        {/* DANH SÁCH SẢN PHẨM BÊN PHẢI GIỐNG ẢNH 5 */}
+        {/* DANH SÁCH SẢN PHẨM BÊN PHẢI */}
         <div className="lg:col-span-9">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-md border border-slate-200 bg-white px-4 py-3">
             <div className="flex items-baseline gap-3">

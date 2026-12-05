@@ -77,7 +77,7 @@ const BookDetailPage = () => {
 
   return (
     <div className="space-y-5">
-      {/* Breadcrumb giống ảnh 6 */}
+      {/* Breadcrumb */}
       <nav className="text-xs text-slate-500">
         <Link to="/" className="hover:text-[#8f191a]">
           Trang chủ
@@ -90,7 +90,7 @@ const BookDetailPage = () => {
         <span className="text-[#333]">{book.title}</span>
       </nav>
 
-      {/* KHỐI CHI TIẾT 3 CỘT GIỐNG ẢNH 6 */}
+      {/* KHỐI CHI TIẾT 3 CỘT */}
       <div className="rounded-md border border-slate-200 bg-white p-5">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Cột 1: Ảnh bìa + Badge -30% OFF + Chia sẻ */}
@@ -141,7 +141,7 @@ const BookDetailPage = () => {
               </span>
             </div>
 
-            {/* Hộp giá xám nhạt giống ảnh 6 */}
+            {/* Hộp giá */}
             <div className="mt-4 flex flex-wrap items-center gap-4 rounded bg-[#fafafa] px-4 py-3">
               <span className="text-sm font-medium text-slate-600">Giá:</span>
               <span className="text-2xl font-extrabold text-[#d70018]">
@@ -193,7 +193,7 @@ const BookDetailPage = () => {
               </div>
             </div>
 
-            {/* 2 nút hành động lớn: THÊM VÀO GIỎ & MUA NGAY giống ảnh 6 */}
+            {/* 2 nút hành động: THÊM VÀO GIỎ & MUA NGAY */}
             <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
               <button
                 disabled={isOutOfStock}
@@ -215,7 +215,7 @@ const BookDetailPage = () => {
               <p className="mt-3 text-xs font-semibold text-emerald-600">{addedMsg}</p>
             )}
 
-            {/* 5 Cam kết giống ảnh 7 */}
+            {/* 5 Cam kết bán hàng */}
             <div className="mt-6 grid grid-cols-1 gap-3 border-t border-slate-100 pt-5 text-xs text-slate-700 sm:grid-cols-2">
               <div className="flex items-center gap-2">
                 <PackageCheck className="h-4 w-4 text-slate-500" />
@@ -240,7 +240,7 @@ const BookDetailPage = () => {
             </div>
           </div>
 
-          {/* Cột 3: Thẻ Voucher Miễn phí 15K vận chuyển giống ảnh 6 */}
+          {/* Cột 3: Thẻ Voucher vận chuyển */}
           <div className="lg:col-span-3">
             <div className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
               <div className="flex items-start gap-3">
@@ -277,7 +277,7 @@ const BookDetailPage = () => {
         </div>
       </div>
 
-      {/* KHỐI MÔ TẢ SẢN PHẨM GIỐNG ẢNH 7 */}
+      {/* KHỐI MÔ TẢ SẢN PHẨM */}
       <div className="rounded-md border border-slate-200 bg-white p-5">
         <div className="border-b border-slate-200">
           <h2 className="inline-block border-b-2 border-[#8f191a] pb-2.5 text-sm font-bold uppercase text-[#8f191a]">

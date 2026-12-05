@@ -10,7 +10,6 @@ import {
   Tag,
   ArrowLeft,
   ArrowRight,
-  Info,
 } from 'lucide-react';
 import api from '../../services/api';
 import BookCard from '../../components/book/BookCard';
@@ -339,17 +338,9 @@ const HomePage = () => {
       {/* KHỐI FLASH SALE NỀN ĐỎ ĐÔ #8f191a (TỐI ĐA 10 SP, TRƯỢT QUA LẠI) */}
       <section className="rounded-lg bg-[#8f191a] p-4 sm:p-5">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-4">
-            <h2 className="flex items-center gap-1 text-xl font-black italic tracking-wide text-white">
-              FL<Zap className="h-5 w-5 fill-[#facc15] text-[#facc15]" />SH SALE
-            </h2>
-            <Link
-              to="/books"
-              className="flex items-center gap-1.5 rounded bg-white px-5 py-1.5 text-xs font-semibold text-[#222] hover:bg-slate-100"
-            >
-              Xem tất cả <Info className="h-3.5 w-3.5 text-slate-500" />
-            </Link>
-          </div>
+          <h2 className="flex items-center gap-1 text-xl font-black italic tracking-wide text-white">
+            FL<Zap className="h-5 w-5 fill-[#facc15] text-[#facc15]" />SH SALE
+          </h2>
           <div className="flex items-center gap-2">
             <button
               type="button"
@@ -415,9 +406,6 @@ const HomePage = () => {
                 <ArrowRight className="h-4 w-4" />
               </button>
             </div>
-            <Link to="/books" className="text-xs font-semibold text-[#8f191a] hover:underline">
-              Xem tất cả →
-            </Link>
           </div>
         </div>
 

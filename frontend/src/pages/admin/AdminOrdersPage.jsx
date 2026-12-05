@@ -561,7 +561,7 @@ const AdminOrdersPage = () => {
             </table>
           </div>
 
-          {/* Thanh phân trang cuối trang căn bên phải giống mẫu (←) [ Trang [1] / N ] (→) */}
+          {/* Thanh phân trang cuối trang */}
           <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
             <span className="text-xs font-medium text-slate-500">
               Hiển thị{' '}

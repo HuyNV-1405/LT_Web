@@ -32,7 +32,7 @@ const BookCard = ({ book }) => {
           </span>
         )}
 
-        {/* Dải ribbon đỏ đô dưới ảnh giống AZ Vietnam */}
+        {/* Dải ribbon đỏ đô dưới ảnh */}
         <div className="absolute inset-x-0 bottom-0 bg-gradient-to-r from-[#5c0b0c] via-[#8f191a] to-[#5c0b0c] px-2 py-1 text-center text-[10px] font-bold uppercase tracking-wide text-white">
           MUA 199K NHẬN QUÀ NGAY
         </div>
@@ -70,7 +70,7 @@ const BookCard = ({ book }) => {
           )}
         </div>
 
-        {/* Nút THÊM VÀO GIỎ giống hệt AZ Vietnam (icon tròn đỏ + chữ in hoa đậm) */}
+        {/* Nút THÊM VÀO GIỎ */}
         <button
           disabled={isOutOfStock}
           onClick={(e) => {

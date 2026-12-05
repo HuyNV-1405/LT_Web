@@ -32,7 +32,7 @@ const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [categories, setCategories] = useState([]);
 
-  // Quick login form state trong dropdown giống ảnh AZ Vietnam
+  // Form đăng nhập nhanh trong dropdown
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loginError, setLoginError] = useState('');
@@ -144,7 +144,7 @@ const Navbar = () => {
               </div>
             </div>
 
-            {/* Tài khoản + Dropdown đăng nhập giống hệt ảnh 4 */}
+            {/* Tài khoản + Dropdown đăng nhập */}
             <div className="relative" ref={authRef}>
               <button
                 onClick={() => setAuthOpen((prev) => !prev)}
@@ -310,7 +310,7 @@ const Navbar = () => {
         </form>
       </div>
 
-      {/* Tầng 2: Sub-header nền trắng giống ảnh 1, 5, 6 */}
+      {/* Tầng 2: Sub-header nền trắng */}
       <div className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-[1260px] items-center px-4">
           {/* Nút DANH MỤC SẢN PHẨM */}
@@ -347,7 +347,7 @@ const Navbar = () => {
             )}
           </div>
 
-          {/* 3 cam kết giống ảnh AZ Vietnam */}
+          {/* 3 cam kết dịch vụ */}
           <div className="hidden flex-1 items-center gap-8 pl-6 text-xs font-medium text-[#333] md:flex">
             <span className="flex items-center gap-2">
               <Award className="h-4 w-4 text-slate-600" />
